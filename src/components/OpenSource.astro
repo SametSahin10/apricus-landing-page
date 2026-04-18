@@ -1,0 +1,192 @@
+---
+import { openSourceProjects } from '../data/opensource';
+---
+<section id="opensource" class="opensource">
+  <div class="container">
+    <div class="technical-layout">
+      <div class="technical-sidebar">
+        <span class="eyebrow">Ecosystem</span>
+        <h2 class="section-heading">Open Source Spirit</h2>
+        <p>We don't just use tools; we build them. Our commitment to the community is reflected in the packages and utilities we maintain for the Flutter and Dart ecosystem.</p>
+        
+        <div class="terminal-box">
+          <div class="terminal-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">bash — 80x24</span>
+          </div>
+          <div class="terminal-content">
+            <p><span class="prompt">$</span> dart pub global activate sun_ui</p>
+            <p class="output">Resolving dependencies...</p>
+            <p class="output">+ sun_ui 1.2.0</p>
+            <p class="output">Activated sun_ui 1.2.0.</p>
+            <p><span class="prompt">$</span> _</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        {openSourceProjects.map(project => (
+          <div class="project-card">
+            <div class="project-header">
+              <span class="package-name">{project.name}</span>
+              <div class="stars">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                </svg>
+                {project.stars}
+              </div>
+            </div>
+            <p>{project.description}</p>
+            <div class="project-links">
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+              {project.pubUrl && <a href={project.pubUrl} target="_blank" rel="noopener noreferrer">pub.dev</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .opensource {
+    padding: var(--section-padding);
+    background-color: #0d0d0e;
+  }
+
+  .technical-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--spacing-4xl);
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: block;
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .technical-sidebar p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .terminal-box {
+    background: #1a1a1c;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+  }
+
+  .terminal-header {
+    background: #252526;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid #333;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .red { background: #ff5f56; }
+  .yellow { background: #ffbd2e; }
+  .green { background: #27c93f; }
+
+  .terminal-title {
+    color: #94a3b8;
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .terminal-content {
+    padding: 1.25rem;
+    color: #e2e8f0;
+  }
+
+  .prompt { color: var(--accent); }
+  .output { color: #94a3b8; margin-top: 0.25rem; }
+
+  .projects-grid {
+    display: grid;
+    gap: var(--spacing-md);
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: var(--spacing-lg);
+    border-radius: 12px;
+    transition: var(--transition-fast);
+  }
+
+  .project-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .package-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .project-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .project-links {
+    display: flex;
+    gap: var(--spacing-md);
+  }
+
+  .project-links a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .project-links a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 992px) {
+    .technical-layout { grid-template-columns: 1fr; gap: var(--spacing-2xl); }
+    .terminal-box { display: none; }
+  }
+</style>

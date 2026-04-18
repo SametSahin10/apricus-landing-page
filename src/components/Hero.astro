@@ -1,0 +1,96 @@
+---
+---
+<section class="hero">
+  <div class="container hero-content">
+    <div class="badge">Based in İstanbul, Serving Worldwide</div>
+    <h1 class="hero-heading">Building high-performance <br/><span class="accent-text">mobile-first</span> experiences.</h1>
+    <p class="subtitle">A specialized studio crafting native-quality applications with Flutter. Engineering depth, product focus, and open-source commitment.</p>
+    <div class="actions">
+      <a href="#contact" class="btn btn-primary">Start a Project</a>
+      <a href="#portfolio" class="btn btn-secondary">View Our Work</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: calc(100vh - 72px);
+    display: flex;
+    align-items: center;
+    padding-top: 2rem;
+    background: radial-gradient(circle at 70% 30%, rgba(245, 158, 11, 0.05) 0%, transparent 40%);
+  }
+
+  .hero-content {
+    max-width: 800px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+
+  .accent-text {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    margin-top: 1.5rem;
+    margin-bottom: 3rem;
+    max-width: 65ch;
+  }
+
+  .actions {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .btn {
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: var(--transition-fast);
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background-color: var(--accent);
+    color: var(--bg-dark); /* Dark text on amber as per guidelines */
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-light);
+  }
+
+  .btn-primary:active {
+    background-color: var(--accent-dark);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--accent-muted);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .hero { min-height: 80vh; padding-top: 64px; }
+    .actions { flex-direction: column; width: 100%; }
+    .btn { text-align: center; }
+  }
+</style>

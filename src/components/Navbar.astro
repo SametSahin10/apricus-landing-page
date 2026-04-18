@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+
+const links = [
+  { name: 'Services', href: '#services' },
+  { name: 'Portfolio', href: '#portfolio' },
+  { name: 'About', href: '#about' },
+  { name: 'Contact', href: '#contact' },
+];
+---
+
+<nav id="navbar">
+  <div class="container nav-content">
+    <a href="#" class="logo">
+      <Image src={logo} alt="Apricus Labs" height={48} />
+    </a>
+
+    <ul class="nav-links">
+      {links.map(link => (
+        <li><a href={link.href}>{link.name}</a></li>
+      ))}
+    </ul>
+
+    <button id="menu-toggle" aria-label="Toggle menu">
+      <span class="bar bar-top"></span>
+      <span class="bar bar-bottom"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu">
+    <div class="container">
+      <ul class="mobile-nav-links">
+        {links.map(link => (
+          <li><a href={link.href} class="mobile-link">{link.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const body = document.body;
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+
+  menuToggle?.addEventListener('click', () => {
+    menuToggle.classList.toggle('active');
+    mobileMenu?.classList.toggle('active');
+    body.classList.toggle('menu-open');
+  });
+
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      menuToggle?.classList.remove('active');
+      mobileMenu?.classList.remove('active');
+      body.classList.remove('menu-open');
+    });
+  });
+
+  // Handle scroll logic
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 20) {
+      nav?.classList.add('scrolled');
+    } else {
+      nav?.classList.remove('scrolled');
+    }
+  });
+</script>
+
+<style>
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    transition: var(--transition-fast);
+    border-bottom: 1px solid transparent;
+    background: transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(10, 10, 11, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .logo {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .nav-links a:hover {
+    color: var(--text-primary);
+  }
+
+  /* Active/Current section link could be --accent, but keeping it simple for now */
+
+  /* Mobile Styles */
+  #menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+    position: relative;
+    width: 32px;
+    height: 32px;
+  }
+
+  .bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--text-primary);
+    position: absolute;
+    left: 4px;
+    transition: var(--transition-fast);
+  }
+
+  .bar-top { top: 12px; }
+  .bar-bottom { bottom: 12px; }
+
+  #menu-toggle.active .bar-top {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  #menu-toggle.active .bar-bottom {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  #mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-dark);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(-20px);
+  }
+
+  #mobile-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .mobile-link {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    #menu-toggle { display: block; }
+  }
+
+  :global(.menu-open) {
+    overflow: hidden;
+  }
+</style>

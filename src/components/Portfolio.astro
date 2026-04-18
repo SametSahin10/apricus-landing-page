@@ -1,0 +1,141 @@
+---
+import { portfolioItems } from '../data/portfolio';
+---
+<section id="portfolio" class="portfolio">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Our Work</span>
+      <h2 class="section-heading">Proven track record</h2>
+      <p class="section-desc">We build solutions that deliver measurable results, from scalable platforms to high-performance mobile apps.</p>
+    </div>
+
+    <div class="portfolio-list">
+      {portfolioItems.map(item => (
+        <div class="portfolio-card full-width">
+          <div class="card-header">
+            <span class="tag">Client Project</span>
+            {item.metric && <span class="metric">{item.metric}</span>}
+          </div>
+          <h4 class="subheading">{item.name}</h4>
+          <p>{item.description}</p>
+          <div class="tech-stack-footer">
+            <div class="tech-stack">
+              {item.techStack.map(tech => (
+                <span class="tech-pill">{tech}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="portfolio-footer">
+      <p>More projects coming soon.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portfolio {
+    padding: var(--section-padding);
+    background-color: var(--bg-dark);
+    border-top: 1px solid var(--border);
+  }
+
+  .portfolio-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+  }
+
+  .section-header {
+    margin-bottom: var(--spacing-2xl);
+    max-width: 600px;
+  }
+
+  .portfolio-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: var(--spacing-xl);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-fast);
+  }
+
+  .portfolio-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--accent-muted);
+    color: var(--accent);
+    border-radius: 9999px;
+  }
+
+  .metric {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .subheading {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .portfolio-card p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: var(--spacing-xl);
+    max-width: 70ch;
+  }
+
+  .tech-stack-footer {
+    border-top: 1px solid var(--border);
+    padding-top: var(--spacing-lg);
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .tech-pill {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-secondary);
+  }
+
+  .portfolio-footer {
+    margin-top: var(--spacing-3xl);
+    text-align: center;
+  }
+
+  .portfolio-footer p {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .portfolio-card { padding: var(--spacing-lg); }
+    .subheading { font-size: 1.25rem; }
+  }
+</style>

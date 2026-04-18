@@ -1,0 +1,162 @@
+---
+---
+<section id="about" class="about">
+  <div class="container about-grid">
+    <div class="about-content">
+      <span class="eyebrow">The Studio</span>
+      <h2 class="section-heading">Product-minded engineering.</h2>
+      <p class="main-text">
+        Based in İstanbul, Türkiye, Apricus Labs is a mobile-first software studio that bridges the gap between technical depth and product vision. We don't just write code; we partner with our clients to architect systems that scale and products that users love.
+      </p>
+      <div class="values-grid">
+        <div class="value">
+          <h4 class="subheading">Quality Over Volume</h4>
+          <p>We take on work we can deliver exceptionally. Every line of code that carries our name reflects our standards.</p>
+        </div>
+        <div class="value">
+          <h4 class="subheading">Ship and Iterate</h4>
+          <p>We believe in getting products into user hands quickly and improving based on real, measurable feedback.</p>
+        </div>
+        <div class="value">
+          <h4 class="subheading">Transparency</h4>
+          <p>Clear communication about trade-offs, timelines, and technical constraints. No overpromising, no surprises.</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+       <div class="glass-orb"></div>
+       <div class="location-card">
+         <span class="city">İstanbul</span>
+         <span class="country">Türkiye</span>
+         <div class="time-indicator">
+           <span class="pulse"></span> Active Now
+         </div>
+       </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: var(--section-padding);
+    background-color: var(--bg-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--spacing-4xl);
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: block;
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .main-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-3xl);
+    max-width: 65ch;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl) var(--spacing-lg);
+  }
+
+  .value p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-top: var(--spacing-xs);
+  }
+
+  .about-visual {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .glass-orb {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle at 30% 30%, var(--accent), transparent);
+    filter: blur(80px);
+    opacity: 0.1;
+  }
+
+  .location-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: var(--spacing-xl);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .city {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-primary);
+  }
+
+  .country {
+    font-size: 1.25rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: var(--spacing-xs);
+  }
+
+  .time-indicator {
+    margin-top: var(--spacing-xl);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  .pulse {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--success);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @media (max-width: 992px) {
+    .about-grid { grid-template-columns: 1fr; gap: var(--spacing-2xl); }
+    .about-visual { height: 350px; order: -1; }
+  }
+
+  @media (max-width: 640px) {
+    .values-grid { grid-template-columns: 1fr; }
+  }
+</style>
