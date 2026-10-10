@@ -1,0 +1,147 @@
+---
+import type { AppStoreReview } from '../types';
+
+interface Props {
+  review: AppStoreReview;
+}
+
+const { review } = Astro.props;
+const starArray = Array.from({ length: review.rating });
+---
+
+<div class="review-card">
+  <div class="card-top">
+    <div class="star-rating" aria-label={`${review.rating} out of 5 stars`}>
+      {starArray.map(() => (
+        <span class="star">★</span>
+      ))}
+    </div>
+
+    <span class="platform-tag">{review.platform}</span>
+  </div>
+
+  <h4 class="review-title">"{review.title}"</h4>
+
+  <p class="review-quote">
+    {review.content}
+  </p>
+
+  <div class="review-author">
+    <span class="name">{review.author}</span>
+    {review.badge && (
+      <span class="badge">{review.badge}</span>
+    )}
+  </div>
+</div>
+
+<style>
+  .review-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1.6rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    transition: var(--transition-smooth);
+  }
+
+  [data-theme="dark"] .review-card {
+    background: linear-gradient(165deg, rgba(23, 32, 51, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .review-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  [data-theme="dark"] .review-card:hover {
+    border-color: rgba(244, 154, 13, 0.45);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .star-rating {
+    display: flex;
+    gap: 2px;
+    color: #f59e0b;
+    font-size: 1.1rem;
+  }
+
+  .platform-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.05);
+    color: var(--text-secondary);
+  }
+
+  [data-theme="dark"] .platform-tag {
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+  }
+
+  .review-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  [data-theme="dark"] .review-title {
+    color: #f8fafc;
+  }
+
+  .review-quote {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  [data-theme="dark"] .review-quote {
+    color: #cbd5e1;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  [data-theme="dark"] .review-author {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  [data-theme="dark"] .name {
+    color: #f1f5f9;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  [data-theme="dark"] .badge {
+    color: #94a3b8;
+  }
+</style>

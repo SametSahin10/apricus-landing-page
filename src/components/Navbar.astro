@@ -1,5 +1,6 @@
 ---
 const links = [
+  { name: 'Arca', href: '#arca' },
   { name: 'Services', href: '#services' },
   { name: 'Portfolio', href: '#portfolio' },
   { name: 'About', href: '#about' },
@@ -10,19 +11,26 @@ const links = [
 <nav id="navbar">
   <div class="container nav-content">
     <a href="#" class="logo">
-      Apricus Labs
+      <span class="gradient-text-apricus">Apricus</span> Labs
     </a>
 
-    <ul class="nav-links">
-      {links.map(link => (
-        <li><a href={link.href}>{link.name}</a></li>
-      ))}
-    </ul>
+    <div class="nav-right">
+      <ul class="nav-links">
+        {links.map(link => (
+          <li><a href={link.href}>{link.name}</a></li>
+        ))}
+      </ul>
 
-    <button id="menu-toggle" aria-label="Toggle menu">
-      <span class="bar bar-top"></span>
-      <span class="bar bar-bottom"></span>
-    </button>
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+        <span class="theme-sun">☀️</span>
+        <span class="theme-moon">🌙</span>
+      </button>
+
+      <button id="menu-toggle" aria-label="Toggle menu">
+        <span class="bar bar-top"></span>
+        <span class="bar bar-bottom"></span>
+      </button>
+    </div>
   </div>
 
   <div id="mobile-menu">
@@ -32,6 +40,9 @@ const links = [
           <li><a href={link.href} class="mobile-link">{link.name}</a></li>
         ))}
       </ul>
+      <button id="mobile-theme-toggle" class="mobile-theme-btn">
+        <span class="toggle-text">Toggle Theme</span>
+      </button>
     </div>
   </div>
 </nav>
@@ -41,6 +52,19 @@ const links = [
   const mobileMenu = document.getElementById('mobile-menu');
   const body = document.body;
   const mobileLinks = document.querySelectorAll('.mobile-link');
+  const themeToggle = document.getElementById('theme-toggle');
+  const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+
+  function handleThemeSwitch() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    document.documentElement.setAttribute('data-theme', targetTheme);
+    localStorage.setItem('theme', targetTheme);
+  }
+
+  themeToggle?.addEventListener('click', handleThemeSwitch);
+  mobileThemeToggle?.addEventListener('click', handleThemeSwitch);
 
   menuToggle?.addEventListener('click', () => {
     menuToggle.classList.toggle('active');
@@ -59,6 +83,7 @@ const links = [
   // Handle scroll logic
   window.addEventListener('scroll', () => {
     const nav = document.getElementById('navbar');
+    
     if (window.scrollY > 20) {
       nav?.classList.add('scrolled');
     } else {
@@ -83,10 +108,16 @@ const links = [
   }
 
   nav.scrolled {
-    background: rgba(10, 10, 11, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+
+  [data-theme="dark"] nav.scrolled {
+    background: rgba(12, 16, 23, 0.88);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
   }
 
   .nav-content {
@@ -98,28 +129,63 @@ const links = [
 
   .logo {
     font-family: var(--font-heading);
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text-primary);
   }
 
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
   .nav-links {
     display: flex;
+    align-items: center;
     gap: 2rem;
   }
 
   .nav-links a {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 500;
     color: var(--text-secondary);
+    transition: var(--transition-fast);
   }
 
   .nav-links a:hover {
-    color: var(--text-primary);
+    color: var(--accent);
   }
 
-  /* Active/Current section link could be --accent, but keeping it simple for now */
+  .theme-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: var(--transition-fast);
+  }
+
+  [data-theme="dark"] .theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .theme-toggle-btn:hover {
+    border-color: var(--accent);
+    transform: scale(1.05);
+  }
+
+  .theme-sun { display: block; }
+  .theme-moon { display: none; }
+
+  [data-theme="dark"] .theme-sun { display: none; }
+  [data-theme="dark"] .theme-moon { display: block; }
 
   /* Mobile Styles */
   #menu-toggle {
@@ -161,7 +227,7 @@ const links = [
     left: 0;
     width: 100%;
     height: 100vh;
-    background: var(--bg-dark);
+    background: var(--bg-page);
     z-index: 999;
     display: flex;
     align-items: center;
@@ -190,6 +256,18 @@ const links = [
     font-size: 2rem;
     font-weight: 600;
     color: var(--text-primary);
+  }
+
+  .mobile-theme-btn {
+    margin-top: 2rem;
+    padding: 10px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
   }
 
   @media (max-width: 768px) {

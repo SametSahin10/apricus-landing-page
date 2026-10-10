@@ -7,6 +7,7 @@ const currentYear = new Date().getFullYear();
       &copy; {currentYear} Apricus Labs. Based in İstanbul.
     </div>
     <div class="footer-links">
+      <a href="mailto:contact@apricuslabs.dev">contact@apricuslabs.dev</a>
       <a href="https://linkedin.com/company/apricuslabs" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
@@ -15,10 +16,11 @@ const currentYear = new Date().getFullYear();
 <style>
   .footer {
     padding: var(--spacing-xl) 0;
-    background-color: var(--bg-dark);
+    background: var(--bg-page);
     border-top: 1px solid var(--border);
     color: var(--text-secondary);
     font-size: 0.875rem;
+    transition: background var(--transition-fast);
   }
 
   .footer-content {
@@ -33,11 +35,12 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer-links a {
+    color: var(--text-secondary);
     transition: var(--transition-fast);
   }
 
   .footer-links a:hover {
-    color: var(--text-primary);
+    color: var(--accent);
   }
 
   @media (max-width: 640px) {

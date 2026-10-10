@@ -23,3 +23,6 @@ export interface OpenSourceProject {
   repoUrl: string;
   pubUrl?: string;
 }
+
+export * from './product';
+export * from './review';

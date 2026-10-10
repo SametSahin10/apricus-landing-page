@@ -1,0 +1,94 @@
+---
+import { arcaReviews } from '../data/arcaReviews';
+import ArcaReviewCard from './ArcaReviewCard.astro';
+---
+
+<div class="testimonials-container">
+  <div class="testimonials-header">
+    <span class="testimonials-eyebrow">User Feedback</span>
+    <div class="rating-badge">
+      <span class="rating-stars">★★★★★</span>
+      <span class="rating-score">5.0 Rating</span>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    {arcaReviews.map((review) => (
+      <ArcaReviewCard review={review} />
+    ))}
+  </div>
+</div>
+
+<style>
+  .testimonials-container {
+    margin-top: var(--spacing-3xl);
+    padding-top: var(--spacing-2xl);
+    border-top: 1px solid var(--border);
+  }
+
+  [data-theme="dark"] .testimonials-container {
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .testimonials-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .testimonials-eyebrow {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  [data-theme="dark"] .testimonials-eyebrow {
+    color: var(--accent-light);
+  }
+
+  .rating-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  }
+
+  [data-theme="dark"] .rating-badge {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .rating-stars {
+    color: #f59e0b;
+    font-size: 0.88rem;
+  }
+
+  .rating-score {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  [data-theme="dark"] .rating-score {
+    color: #f1f5f9;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl);
+  }
+
+  @media (max-width: 768px) {
+    .reviews-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
