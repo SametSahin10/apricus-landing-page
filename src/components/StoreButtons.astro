@@ -59,30 +59,30 @@ const {
     align-items: center;
     gap: 0.75rem;
     padding: 8px 18px;
-    background: #0f172a;
+    background: #242622;
     color: #ffffff !important;
     border: 1px solid rgba(15, 23, 42, 0.2);
-    border-radius: 12px;
+    border-radius: 6px;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
     text-decoration: none;
     transition: var(--transition-fast);
   }
 
-  [data-theme="dark"] .store-btn {
-    background: #172033;
+  :global([data-theme="dark"]) .store-btn {
+    background: #242622;
     border-color: rgba(255, 255, 255, 0.15);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
   }
 
   .store-btn:hover {
-    background: #1e293b;
+    background: #353a31;
     border-color: var(--accent);
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
   }
 
-  [data-theme="dark"] .store-btn:hover {
-    background: #1e293b;
+  :global([data-theme="dark"]) .store-btn:hover {
+    background: #353a31;
     border-color: var(--accent-light);
   }
 

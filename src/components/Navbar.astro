@@ -8,7 +8,7 @@ const links = [
 ];
 ---
 
-<nav id="navbar">
+<nav id="navbar" aria-label="Main navigation">
   <div class="container nav-content">
     <a href="#" class="logo">
       <span class="gradient-text-apricus">Apricus</span> Labs
@@ -22,11 +22,11 @@ const links = [
       </ul>
 
       <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
-        <span class="theme-sun">☀️</span>
-        <span class="theme-moon">🌙</span>
+        <span class="theme-sun" aria-hidden="true">☼</span>
+        <span class="theme-moon" aria-hidden="true">☾</span>
       </button>
 
-      <button id="menu-toggle" aria-label="Toggle menu">
+      <button id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span class="bar bar-top"></span>
         <span class="bar bar-bottom"></span>
       </button>
@@ -58,38 +58,50 @@ const links = [
   function handleThemeSwitch() {
     const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
     const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
+
     document.documentElement.setAttribute('data-theme', targetTheme);
-    localStorage.setItem('theme', targetTheme);
+    try { localStorage.setItem('theme', targetTheme); } catch { /* Storage is optional. */ }
   }
 
   themeToggle?.addEventListener('click', handleThemeSwitch);
   mobileThemeToggle?.addEventListener('click', handleThemeSwitch);
 
-  menuToggle?.addEventListener('click', () => {
-    menuToggle.classList.toggle('active');
-    mobileMenu?.classList.toggle('active');
-    body.classList.toggle('menu-open');
+  function setMenu(open: boolean) {
+    menuToggle?.classList.toggle('active', open);
+    menuToggle?.setAttribute('aria-expanded', String(open));
+    menuToggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    mobileMenu?.classList.toggle('active', open);
+    body.classList.toggle('menu-open', open);
+  }
+  menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  mobileLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuToggle.focus();
+    }
+    if (event.key === 'Tab' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+      const controls = [menuToggle, ...Array.from(mobileMenu!.querySelectorAll<HTMLElement>('a, button'))];
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
   });
-
-  mobileLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      menuToggle?.classList.remove('active');
-      mobileMenu?.classList.remove('active');
-      body.classList.remove('menu-open');
-    });
-  });
+  window.matchMedia('(min-width: 769px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
 
   // Handle scroll logic
-  window.addEventListener('scroll', () => {
+  function updateNavbar() {
     const nav = document.getElementById('navbar');
-    
+
     if (window.scrollY > 20) {
       nav?.classList.add('scrolled');
     } else {
       nav?.classList.remove('scrolled');
     }
-  });
+  }
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+  updateNavbar();
 </script>
 
 <style>
@@ -108,16 +120,16 @@ const links = [
   }
 
   nav.scrolled {
-    background: rgba(255, 255, 255, 0.88);
+    background: var(--bg-card-glass);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    box-shadow: none;
   }
 
-  [data-theme="dark"] nav.scrolled {
-    background: rgba(12, 16, 23, 0.88);
-    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+  :global([data-theme="dark"]) nav.scrolled {
+    background: var(--bg-card-glass);
+    box-shadow: none;
   }
 
   .nav-content {
@@ -154,6 +166,7 @@ const links = [
     transition: var(--transition-fast);
   }
 
+  .nav-links a[aria-current],
   .nav-links a:hover {
     color: var(--accent);
   }
@@ -166,13 +179,13 @@ const links = [
     height: 38px;
     background: rgba(0, 0, 0, 0.04);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 50%;
     cursor: pointer;
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     transition: var(--transition-fast);
   }
 
-  [data-theme="dark"] .theme-toggle-btn {
+  :global([data-theme="dark"]) .theme-toggle-btn {
     background: rgba(255, 255, 255, 0.06);
   }
 
@@ -184,8 +197,8 @@ const links = [
   .theme-sun { display: block; }
   .theme-moon { display: none; }
 
-  [data-theme="dark"] .theme-sun { display: none; }
-  [data-theme="dark"] .theme-moon { display: block; }
+  :global([data-theme="dark"]) .theme-sun { display: none; }
+  :global([data-theme="dark"]) .theme-moon { display: block; }
 
   /* Mobile Styles */
   #menu-toggle {
@@ -226,7 +239,7 @@ const links = [
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh;
+    height: 100dvh;
     background: var(--bg-page);
     z-index: 999;
     display: flex;

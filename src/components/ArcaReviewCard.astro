@@ -36,9 +36,9 @@ const starArray = Array.from({ length: review.rating });
 
 <style>
   .review-card {
-    background: #ffffff;
+    background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 8px;
     padding: 1.5rem 1.6rem;
     box-shadow: var(--shadow-card);
     display: flex;
@@ -47,8 +47,8 @@ const starArray = Array.from({ length: review.rating });
     transition: var(--transition-smooth);
   }
 
-  [data-theme="dark"] .review-card {
-    background: linear-gradient(165deg, rgba(23, 32, 51, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+  :global([data-theme="dark"]) .review-card {
+    background: var(--bg-card);
     border-color: rgba(255, 255, 255, 0.12);
   }
 
@@ -58,7 +58,7 @@ const starArray = Array.from({ length: review.rating });
     box-shadow: var(--shadow-card-hover);
   }
 
-  [data-theme="dark"] .review-card:hover {
+  :global([data-theme="dark"]) .review-card:hover {
     border-color: rgba(244, 154, 13, 0.45);
   }
 
@@ -84,9 +84,9 @@ const starArray = Array.from({ length: review.rating });
     color: var(--text-secondary);
   }
 
-  [data-theme="dark"] .platform-tag {
+  :global([data-theme="dark"]) .platform-tag {
     background: rgba(255, 255, 255, 0.08);
-    color: #cbd5e1;
+    color: var(--text-secondary);
   }
 
   .review-title {
@@ -97,7 +97,7 @@ const starArray = Array.from({ length: review.rating });
     margin: 0;
   }
 
-  [data-theme="dark"] .review-title {
+  :global([data-theme="dark"]) .review-title {
     color: #f8fafc;
   }
 
@@ -109,8 +109,8 @@ const starArray = Array.from({ length: review.rating });
     flex-grow: 1;
   }
 
-  [data-theme="dark"] .review-quote {
-    color: #cbd5e1;
+  :global([data-theme="dark"]) .review-quote {
+    color: var(--text-secondary);
   }
 
   .review-author {
@@ -122,7 +122,7 @@ const starArray = Array.from({ length: review.rating });
     border-top: 1px solid var(--border);
   }
 
-  [data-theme="dark"] .review-author {
+  :global([data-theme="dark"]) .review-author {
     border-top-color: rgba(255, 255, 255, 0.08);
   }
 
@@ -132,7 +132,7 @@ const starArray = Array.from({ length: review.rating });
     color: var(--text-primary);
   }
 
-  [data-theme="dark"] .name {
+  :global([data-theme="dark"]) .name {
     color: #f1f5f9;
   }
 
@@ -141,7 +141,7 @@ const starArray = Array.from({ length: review.rating });
     color: var(--text-muted);
   }
 
-  [data-theme="dark"] .badge {
+  :global([data-theme="dark"]) .badge {
     color: #94a3b8;
   }
 </style>

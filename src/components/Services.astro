@@ -1,36 +1,9 @@
 ---
 import { services } from '../data/services';
 
-const iconColors: Record<string, { bg: string; border: string; text: string; glow: string }> = {
-  mobile: {
-    bg: 'rgba(254, 243, 199, 0.9)',
-    border: 'rgba(245, 158, 11, 0.4)',
-    text: '#b45309',
-    glow: 'rgba(245, 158, 11, 0.2)'
-  },
-  mvp: {
-    bg: 'rgba(209, 250, 229, 0.9)',
-    border: 'rgba(16, 185, 129, 0.4)',
-    text: '#047857',
-    glow: 'rgba(16, 185, 129, 0.2)'
-  },
-  fullstack: {
-    bg: 'rgba(224, 242, 254, 0.9)',
-    border: 'rgba(2, 132, 199, 0.4)',
-    text: '#0369a1',
-    glow: 'rgba(6, 182, 212, 0.2)'
-  },
-  consulting: {
-    bg: 'rgba(243, 232, 255, 0.9)',
-    border: 'rgba(147, 51, 234, 0.4)',
-    text: '#7e22ce',
-    glow: 'rgba(168, 85, 247, 0.2)'
-  }
-};
 ---
 
 <section id="services" class="services">
-  <div class="ambient-glow"></div>
 
   <div class="container relative-container">
     <div class="section-header">
@@ -40,13 +13,13 @@ const iconColors: Record<string, { bg: string; border: string; text: string; glo
     </div>
 
     <div class="service-grid">
-      {services.map(service => {
-        const theme = iconColors[service.id] || iconColors.mobile;
+      {services.map((service, index) => {
         return (
           <div class="service-card">
-            <div 
+            <span class="service-number">0{index + 1}</span>
+            <div
               class="card-icon"
-              style={`background: ${theme.bg}; color: ${theme.text}; border: 1px solid ${theme.border}; box-shadow: 0 4px 15px ${theme.glow};`}
+              aria-hidden="true"
             >
               <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 {service.id === 'mobile' && <path d="M12 18H12.01M7 21H17C18.1046 21 19 20.1046 19 19V5C19 3.89543 18.1046 3 17 3H7C5.89543 3 5 3.89543 5 5V19C5 20.1046 5.89543 21 7 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>}
@@ -65,116 +38,20 @@ const iconColors: Record<string, { bg: string; border: string; text: string; glo
 </section>
 
 <style>
-  .services {
-    position: relative;
-    padding: var(--section-padding);
-    background: var(--bg-services);
-    overflow: hidden;
-    transition: background var(--transition-fast);
-  }
 
-  .ambient-glow {
-    position: absolute;
-    top: 20%;
-    right: 10%;
-    width: 450px;
-    height: 450px;
-    background: radial-gradient(circle, rgba(224, 231, 255, 0.6) 0%, transparent 70%);
-    filter: blur(100px);
-    pointer-events: none;
-    z-index: 0;
-  }
+.services { padding: var(--section-padding); background: var(--bg-services); }
+.section-header { max-width: 630px; margin-bottom: 56px; }
+.section-desc { margin-top: 20px; font-size: 1rem; }
+.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); }
+.service-card { position: relative; padding: 32px 24px 12px; border-right: 1px solid var(--border); transition: background .25s; }
+.service-card:first-child { padding-left: 0; } .service-card:last-child { border-right: 0; }
+.service-card:hover { background: var(--accent-muted); }
+.service-number { font-size: .7rem; color: var(--text-muted); }
+.card-icon { margin: 28px 0 20px; color: var(--accent); }
+.card-icon svg { width: 28px; height: 28px; }
+.card-heading { font-size: 1.1rem; margin-bottom: 14px; letter-spacing: -.03em; }
+.service-card p { font-size: .87rem; line-height: 1.75; }
+@media (max-width: 960px) { .service-grid { grid-template-columns: repeat(2,1fr); } .service-card { border-bottom: 1px solid var(--border); padding: 28px 20px; } .service-card:first-child { padding-left: 20px; } .service-card:nth-child(2) { border-right: 0; } }
+@media (max-width: 520px) { .service-grid { grid-template-columns: 1fr; } .service-card { border-right: 0; padding-left: 0; } .service-card:first-child { padding-left: 0; } }
 
-  [data-theme="dark"] .ambient-glow {
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
-  }
-
-  .relative-container {
-    position: relative;
-    z-index: 1;
-  }
-
-  .section-header {
-    margin-bottom: var(--spacing-3xl);
-    max-width: 600px;
-  }
-
-  .eyebrow {
-    display: block;
-    color: var(--accent);
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    margin-bottom: var(--spacing-sm);
-  }
-
-  .section-desc {
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-    margin-top: var(--spacing-md);
-    line-height: 1.6;
-  }
-
-  .service-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: var(--spacing-lg);
-  }
-
-  .service-card {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    padding: 1.75rem var(--spacing-lg);
-    border-radius: 18px;
-    box-shadow: var(--shadow-card);
-    transition: var(--transition-smooth);
-  }
-
-  [data-theme="dark"] .service-card {
-    background: linear-gradient(160deg, rgba(21, 29, 44, 0.8) 0%, rgba(13, 18, 29, 0.95) 100%);
-  }
-
-  .service-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-card-hover);
-  }
-
-  .card-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    margin-bottom: var(--spacing-lg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition-fast);
-  }
-
-  .card-icon svg {
-    width: 24px;
-    height: 24px;
-  }
-
-  .service-card:hover .card-icon {
-    transform: scale(1.08);
-  }
-
-  .card-heading {
-    color: var(--text-primary);
-    font-size: 1.25rem;
-    margin-bottom: var(--spacing-xs);
-  }
-
-  .service-card p {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-
-  [data-theme="dark"] .section-desc,
-  [data-theme="dark"] .service-card p {
-    color: #cbd5e1;
-  }
 </style>

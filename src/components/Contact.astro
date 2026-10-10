@@ -1,7 +1,6 @@
 ---
 ---
 <section id="contact" class="contact">
-  <div class="ambient-glow"></div>
 
   <div class="container contact-container relative-container">
     <div class="contact-header">
@@ -43,7 +42,7 @@
           <label for="message">Project Description</label>
           <textarea id="message" name="message" rows="5" placeholder="Tell us what you're building..." required></textarea>
         </div>
-        <div id="form-status" class="form-status"></div>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
         <button type="submit" class="btn btn-primary" id="submit-button">
           Send Message
         </button>
@@ -60,7 +59,7 @@
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
       const formData = new FormData(form);
       button.disabled = true;
       button.textContent = 'Sending...';
@@ -103,29 +102,13 @@
     transition: background var(--transition-fast);
   }
 
-  .ambient-glow {
-    position: absolute;
-    top: 30%;
-    right: 5%;
-    width: 450px;
-    height: 450px;
-    background: radial-gradient(circle, rgba(254, 215, 170, 0.5) 0%, transparent 70%);
-    filter: blur(100px);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  [data-theme="dark"] .ambient-glow {
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
-  }
-
   .relative-container {
     position: relative;
     z-index: 1;
   }
 
   .contact-container {
-    max-width: 1000px;
+    max-width: var(--container-width);
   }
 
   .contact-header {
@@ -133,15 +116,6 @@
     max-width: 600px;
   }
 
-  .eyebrow {
-    display: block;
-    color: var(--accent);
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    margin-bottom: var(--spacing-sm);
-  }
 
   .contact-header p {
     color: var(--text-secondary);
@@ -163,16 +137,16 @@
   }
 
   .info-card {
-    background: #ffffff;
+    background: var(--bg-card);
     border: 1px solid var(--border);
     padding: 1.25rem 1.5rem;
-    border-radius: 14px;
+    border-radius: 8px;
     box-shadow: var(--shadow-card);
     transition: var(--transition-smooth);
   }
 
-  [data-theme="dark"] .info-card {
-    background: linear-gradient(160deg, rgba(23, 31, 48, 0.75) 0%, rgba(13, 18, 30, 0.9) 100%);
+  :global([data-theme="dark"]) .info-card {
+    background: var(--bg-card);
   }
 
   .info-card:hover {
@@ -192,9 +166,10 @@
   }
 
   .info-card .value {
-    font-size: 1.15rem;
+    font-size: 1rem;
     color: var(--text-primary);
     font-weight: 600;
+    overflow-wrap: anywhere;
   }
 
   .email-link {
@@ -204,7 +179,7 @@
     transition: var(--transition-fast);
   }
 
-  [data-theme="dark"] .email-link {
+  :global([data-theme="dark"]) .email-link {
     color: #fde68a !important;
   }
 
@@ -220,6 +195,7 @@
   .social-links a {
     color: var(--text-primary);
     font-weight: 600;
+    overflow-wrap: anywhere;
     font-size: 0.95rem;
     transition: var(--transition-fast);
   }
@@ -252,12 +228,12 @@
     color: var(--text-primary);
   }
 
-  [data-theme="dark"] label {
+  :global([data-theme="dark"]) label {
     color: #f1f5f9;
   }
 
   input, textarea {
-    background: #ffffff;
+    background: var(--bg-card);
     border: 1px solid rgba(15, 23, 42, 0.12);
     border-radius: 10px;
     padding: 14px 18px;
@@ -268,9 +244,9 @@
     transition: var(--transition-fast);
   }
 
-  [data-theme="dark"] input, 
-  [data-theme="dark"] textarea {
-    background: rgba(19, 26, 40, 0.85);
+  :global([data-theme="dark"]) input,
+  :global([data-theme="dark"]) textarea {
+    background: var(--bg-card);
     border-color: rgba(255, 255, 255, 0.14);
     color: #f8fafc;
   }
@@ -281,8 +257,8 @@
     opacity: 0.8;
   }
 
-  [data-theme="dark"] input::placeholder,
-  [data-theme="dark"] textarea::placeholder {
+  :global([data-theme="dark"]) input::placeholder,
+  :global([data-theme="dark"]) textarea::placeholder {
     color: #94a3b8;
     opacity: 0.9;
   }
@@ -336,15 +312,15 @@
     transform: translateY(-1px);
   }
 
-  [data-theme="dark"] .btn-primary {
+  :global([data-theme="dark"]) .btn-primary {
     background: #f8fafc;
     color: #0f172a;
     border-color: #f8fafc;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   }
 
-  [data-theme="dark"] .btn-primary:hover {
-    background: #ffffff;
+  :global([data-theme="dark"]) .btn-primary:hover {
+    background: var(--bg-card);
     border-color: #ffffff;
     box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
   }

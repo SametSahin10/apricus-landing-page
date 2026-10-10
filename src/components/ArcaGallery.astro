@@ -16,7 +16,7 @@ const labels = [
 <div class="gallery-wrapper">
   <div class="gallery-grid">
     {screenshots.map((src, index) => (
-      <div class="screenshot-card">
+      <div class="screenshot-card" data-parallax={index % 2 === 0 ? "0.04" : "-0.04"}>
         <div class="frame">
           <img
             src={src}
@@ -59,12 +59,12 @@ const labels = [
     border-radius: 32px;
     padding: 7px;
     border: 1px solid rgba(15, 23, 42, 0.15);
-    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 12px 24px -12px rgba(36, 38, 34, 0.2);
     overflow: hidden;
     transition: var(--transition-smooth);
   }
 
-  [data-theme="dark"] .frame {
+  :global([data-theme="dark"]) .frame {
     background: #000;
     border: 1px solid rgba(255, 255, 255, 0.15);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
@@ -72,13 +72,13 @@ const labels = [
 
   .screenshot-card:hover .frame {
     border-color: rgba(244, 154, 13, 0.5);
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18), 0 0 25px rgba(244, 154, 13, 0.25);
+    box-shadow: 0 16px 32px -14px rgba(36, 38, 34, 0.25);
     transform: translateY(-4px);
   }
 
-  [data-theme="dark"] .screenshot-card:hover .frame {
+  :global([data-theme="dark"]) .screenshot-card:hover .frame {
     border-color: rgba(244, 154, 13, 0.6);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(244, 154, 13, 0.2);
+    box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.6);
   }
 
   .screenshot-img {
@@ -96,7 +96,7 @@ const labels = [
     transition: var(--transition-fast);
   }
 
-  [data-theme="dark"] .screenshot-caption {
+  :global([data-theme="dark"]) .screenshot-caption {
     color: #94a3b8;
   }
 

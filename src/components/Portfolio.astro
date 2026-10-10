@@ -2,7 +2,6 @@
 import { portfolioItems } from '../data/portfolio';
 ---
 <section id="portfolio" class="portfolio">
-  <div class="ambient-glow"></div>
 
   <div class="container relative-container">
     <div class="section-header">
@@ -49,22 +48,6 @@ import { portfolioItems } from '../data/portfolio';
     transition: background var(--transition-fast);
   }
 
-  .ambient-glow {
-    position: absolute;
-    bottom: 10%;
-    left: 15%;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(254, 215, 170, 0.45) 0%, transparent 70%);
-    filter: blur(100px);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  [data-theme="dark"] .ambient-glow {
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
-  }
-
   .relative-container {
     position: relative;
     z-index: 1;
@@ -73,7 +56,7 @@ import { portfolioItems } from '../data/portfolio';
   .portfolio-list {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-xl);
+    gap: 0;
     margin-top: var(--spacing-xl);
   }
 
@@ -82,15 +65,6 @@ import { portfolioItems } from '../data/portfolio';
     max-width: 600px;
   }
 
-  .eyebrow {
-    display: block;
-    color: var(--accent);
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    margin-bottom: var(--spacing-sm);
-  }
 
   .section-desc {
     color: var(--text-secondary);
@@ -99,24 +73,25 @@ import { portfolioItems } from '../data/portfolio';
   }
 
   .portfolio-card {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    padding: var(--spacing-xl);
-    border-radius: 18px;
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    border-radius: 0;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-card);
+    box-shadow: none;
     transition: var(--transition-smooth);
   }
 
-  [data-theme="dark"] .portfolio-card {
-    background: linear-gradient(160deg, rgba(22, 31, 48, 0.85) 0%, rgba(13, 18, 29, 0.95) 100%);
+  :global([data-theme="dark"]) .portfolio-card {
+    background: transparent;
   }
 
   .portfolio-card:hover {
     border-color: var(--accent);
-    box-shadow: var(--shadow-card-hover);
-    transform: translateY(-2px);
+    box-shadow: none;
+    transform: none;
   }
 
   .card-header {
@@ -149,15 +124,15 @@ import { portfolioItems } from '../data/portfolio';
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   }
 
-  [data-theme="dark"] .tag-product {
+  :global([data-theme="dark"]) .tag-product {
     background: rgba(245, 158, 11, 0.15);
     color: #fde68a;
     border-color: rgba(245, 158, 11, 0.35);
   }
 
-  [data-theme="dark"] .tag-client {
+  :global([data-theme="dark"]) .tag-client {
     background: rgba(255, 255, 255, 0.08);
-    color: #cbd5e1;
+    color: var(--text-secondary);
     border-color: rgba(255, 255, 255, 0.12);
   }
 
@@ -167,7 +142,7 @@ import { portfolioItems } from '../data/portfolio';
     font-weight: 600;
   }
 
-  [data-theme="dark"] .metric {
+  :global([data-theme="dark"]) .metric {
     color: var(--accent-light);
   }
 
@@ -185,14 +160,13 @@ import { portfolioItems } from '../data/portfolio';
     max-width: 70ch;
   }
 
-  [data-theme="dark"] .portfolio-card p,
-  [data-theme="dark"] .section-desc {
-    color: #cbd5e1;
+  :global([data-theme="dark"]) .portfolio-card p,
+  :global([data-theme="dark"]) .section-desc {
+    color: var(--text-secondary);
   }
 
   .tech-stack-footer {
-    border-top: 1px solid var(--border);
-    padding-top: var(--spacing-lg);
+    padding-top: 0;
   }
 
   .tech-stack {
@@ -205,14 +179,14 @@ import { portfolioItems } from '../data/portfolio';
     font-size: 0.8rem;
     font-weight: 500;
     padding: 0.35rem 0.8rem;
-    background: #f8fafc;
+    background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 8px;
     color: var(--text-secondary);
     transition: var(--transition-fast);
   }
 
-  [data-theme="dark"] .tech-pill {
+  :global([data-theme="dark"]) .tech-pill {
     background: rgba(255, 255, 255, 0.08);
     color: #f1f5f9;
     border-color: rgba(255, 255, 255, 0.16);
@@ -235,7 +209,8 @@ import { portfolioItems } from '../data/portfolio';
   }
 
   @media (max-width: 768px) {
-    .portfolio-card { padding: var(--spacing-lg); }
+    .portfolio-card { padding: 32px 0; }
+    .card-header { align-items: flex-start; flex-direction: column; gap: 12px; }
     .subheading { font-size: 1.3rem; }
   }
 </style>
