@@ -1,0 +1,126 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+---
+
+<LegalLayout
+	title="Privacy Policy — Super Simple Accountant"
+	heading="Privacy Policy"
+	subtitle="How Super Simple Accountant stores your records locally, processes voice and receipt captures, and protects your privacy."
+	description="Privacy Policy for the Super Simple Accountant mobile application."
+	otherHref="/super-simple-accountant/terms"
+	otherLabel="Terms of Use"
+>
+	<p>
+		<strong>Effective Date:</strong> December 8, 2026<br />
+		<strong>Last Updated:</strong> December 8, 2026
+	</p>
+
+	<p>
+		Super Simple Accountant ("we," "our," or "us") builds tools that make personal expense and income tracking simple. This Privacy Policy explains what information is collected, how it is processed, and the choices you have when using the Super Simple Accountant mobile application ("App") and related services ("Service").
+	</p>
+
+	<p>
+		If you have any questions about this Privacy Policy, contact us at <a href="mailto:supersimpleacc10@gmail.com">supersimpleacc10@gmail.com</a>.
+	</p>
+
+	<h2>1. Information We Collect &amp; Process</h2>
+
+	<h3>a. Financial Entries &amp; App Preferences (Stored Locally First)</h3>
+	<p>
+		When you create an expense or income entry manually or confirm a parsed entry, the following data is stored locally on your device in an on-device database (SQLite) and local preferences:
+	</p>
+	<ul>
+		<li>Transaction amount, currency preference, type (income or expense), description, category, and date/time.</li>
+		<li>App settings such as your selected currency and appearance theme (Light, Dark, or System).</li>
+	</ul>
+	<p>You can use manual expense tracking offline without creating an account or signing in with an email address.</p>
+
+	<h3>b. Voice Recordings</h3>
+	<p>When you choose to add an entry using your microphone:</p>
+	<ul>
+		<li>Microphone audio is recorded on your device only while you actively run a recording session (requires your explicit device Microphone permission).</li>
+		<li>Once you stop recording, the temporary audio file is sent over an encrypted HTTPS connection to our Firebase Cloud Functions backend and forwarded to Google's Gemini API solely to transcribe your speech and extract transaction fields (amount, description, category, and date).</li>
+		<li>Temporary audio files are deleted from your device immediately after parsing, and we do not permanently store your voice recordings on our servers.</li>
+	</ul>
+
+	<h3>c. Receipt Photos</h3>
+	<p>When you choose to scan a receipt:</p>
+	<ul>
+		<li>The image you capture or select from your photo library (requires Camera / Photo Library permission) is compressed and sent over HTTPS to Firebase Cloud Functions and Google's Gemini API solely to extract merchant, date, line items, currency, category, and total amount.</li>
+		<li>Receipt images are stored locally on your device. If Cloud Sync / Super Simple Plus is active, receipt images may also be uploaded to Firebase Cloud Storage under your account folder so your records remain backed up.</li>
+	</ul>
+
+	<h3>d. Account &amp; Cloud Sync Data</h3>
+	<p>To manage usage quotas and support optional multi-device backup:</p>
+	<ul>
+		<li>The App assigns an anonymous authentication identifier via <strong>Firebase Authentication</strong>.</li>
+		<li>If you choose to sign in with <strong>Google Sign-In</strong> or <strong>Sign in with Apple</strong> in Settings, we receive your authentication user ID and basic account identifier provided by Google or Apple so we can sync your entries and receipts to <strong>Cloud Firestore</strong> and <strong>Firebase Cloud Storage</strong>.</li>
+	</ul>
+
+	<h3>e. Subscription &amp; Purchase Information</h3>
+	<p>
+		Subscriptions (<strong>Super Simple Plus</strong>) are billed through the Apple App Store or Google Play Store. We use <strong>RevenueCat</strong> to validate entitlements and sync subscription status across devices.
+	</p>
+	<ul>
+		<li>RevenueCat receives your app user ID and purchase receipt/token metadata from Apple or Google.</li>
+		<li>We do <strong>not</strong> collect or have access to your credit card numbers or billing payment methods.</li>
+	</ul>
+
+	<h3>f. Diagnostics, Security &amp; Usage Analytics</h3>
+	<p>To keep the App reliable and prevent abuse:</p>
+	<ul>
+		<li><strong>Firebase App Check</strong> (Apple App Attest / DeviceCheck and Google Play Integrity) verifies that backend requests come from genuine instances of the App.</li>
+		<li><strong>Firebase Crashlytics</strong> collects crash logs, stack traces, and basic device/OS metadata when errors occur.</li>
+		<li><strong>Firebase Analytics</strong> collects aggregated, non-sensitive app interaction events (such as screen views and feature taps) in production builds to help us improve the App.</li>
+	</ul>
+
+	<h2>2. How We Use Your Information</h2>
+	<p>We use your information strictly to:</p>
+	<ol>
+		<li>Record, categorize, summarize, and export (PDF/CSV) your personal financial entries.</li>
+		<li>Transcribe your voice entries and extract structured details from receipt photos when requested.</li>
+		<li>Provide optional cloud backup and cross-device sync.</li>
+		<li>Manage free usage limits and verify <strong>Super Simple Plus</strong> subscriptions.</li>
+		<li>Diagnose crashes, prevent automated abuse, and improve App reliability.</li>
+	</ol>
+	<p>
+		<strong>We do not sell your personal information, and we do not display third-party behavioral advertising or share your financial entries with advertisers.</strong>
+	</p>
+
+	<h2>3. Third-Party Service Providers</h2>
+	<p>We rely on the following trusted infrastructure providers to operate the Service:</p>
+	<ul>
+		<li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Crashlytics, Analytics, App Check) — hosting, sync, diagnostics, and security.</li>
+		<li><strong>Google Gemini API</strong> — transient processing of voice recordings and receipt images when you trigger voice or receipt capture.</li>
+		<li><strong>RevenueCat</strong> — subscription and entitlement verification.</li>
+		<li><strong>Apple App Store / Google Play</strong> — payment processing and sign-in authentication.</li>
+	</ul>
+
+	<h2>4. Data Retention &amp; Deletion</h2>
+	<ul>
+		<li><strong>Local Data:</strong> Entries stored locally stay on your device until you delete individual entries in the App, clear App data, or uninstall the App.</li>
+		<li><strong>Permissions:</strong> You can revoke Microphone, Camera, or Photo Library access anytime in your device settings.</li>
+		<li><strong>Account &amp; Cloud Data Deletion:</strong> You may delete entries individually in the App or request deletion of your synced Cloud Firestore entries, Cloud Storage receipt images, usage records, and authentication account by emailing <a href="mailto:supersimpleacc10@gmail.com">supersimpleacc10@gmail.com</a>. We will process verified deletion requests promptly (and within 30 days).</li>
+	</ul>
+
+	<h2>5. Children's Privacy</h2>
+	<p>
+		Super Simple Accountant is not intended for children under the age of 13 (or the equivalent minimum age in your jurisdiction), and we do not knowingly collect personal information from children. If you believe a child has provided personal data to us, please email <a href="mailto:supersimpleacc10@gmail.com">supersimpleacc10@gmail.com</a> so we can delete it.
+	</p>
+
+	<h2>6. International Transfers &amp; Legal Rights</h2>
+	<p>
+		Because we use cloud infrastructure (Firebase / Google Cloud), your information may be processed in regions outside your country of residence with appropriate safeguards. Depending on your location (including the EEA, UK, and California), you may have rights to access, correct, export, or delete your personal data by contacting <a href="mailto:supersimpleacc10@gmail.com">supersimpleacc10@gmail.com</a>.
+	</p>
+
+	<h2>7. Changes to This Policy</h2>
+	<p>
+		We may update this Privacy Policy from time to time. When we do, we will revise the "Last Updated" date at the top of this page. Continued use of the App after changes take effect indicates acceptance of the updated Privacy Policy.
+	</p>
+
+	<h2>8. Contact Us</h2>
+	<p>
+		For privacy questions, data export requests, or account deletion requests, email us at:<br />
+		<a href="mailto:supersimpleacc10@gmail.com">supersimpleacc10@gmail.com</a>
+	</p>
+</LegalLayout>
