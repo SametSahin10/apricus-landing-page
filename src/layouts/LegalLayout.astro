@@ -10,9 +10,18 @@ interface Props {
 	description?: string;
 	otherHref: string;
 	otherLabel: string;
+	eyebrow?: string;
 }
 
-const { title, heading, subtitle, description, otherHref, otherLabel } = Astro.props;
+const {
+	title,
+	heading,
+	subtitle,
+	description,
+	otherHref,
+	otherLabel,
+	eyebrow = 'Super Simple Accountant · Updated Dec 8, 2026',
+} = Astro.props;
 ---
 
 <Layout title={title} description={description}>
@@ -20,7 +29,7 @@ const { title, heading, subtitle, description, otherHref, otherLabel } = Astro.p
 	<main id="main-content" class="legal-page">
 		<div class="legal-container">
 			<header class="legal-header">
-				<span class="legal-eyebrow">Super Simple Accountant · Updated Dec 8, 2026</span>
+				<span class="legal-eyebrow">{eyebrow}</span>
 				<h1>{heading}</h1>
 				<p class="legal-subtitle">{subtitle}</p>
 				<p class="legal-crosslink">
