@@ -5,15 +5,15 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 <LegalLayout
 	title="Privacy Policy — Sofra"
 	heading="Privacy Policy"
-	subtitle="How Sofra keeps your food profile and scans on-device, processes meal and label photos, and protects your privacy."
+	subtitle="How Sofra keeps your food profile and raw photos on-device, stores conversations, saved memories, and scan summaries in Firebase, and protects your privacy."
 	description="Privacy Policy for the Sofra mobile application."
 	otherHref="/sofra/terms"
 	otherLabel="Terms of Use"
-	eyebrow="Sofra · Updated Dec 21, 2026"
+	eyebrow="Sofra · Updated Dec 26, 2026"
 >
 	<p>
 		<strong>Effective Date:</strong> December 16, 2026<br />
-		<strong>Last Updated:</strong> December 21, 2026
+		<strong>Last Updated:</strong> December 26, 2026
 	</p>
 
 	<p>
@@ -26,21 +26,29 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 
 	<h2>1. Information We Collect &amp; Process</h2>
 
-	<h3>a. Food Profile &amp; Scan History (Stored On-Device)</h3>
+	<h3>a. Food Profile &amp; Photos (Stored On-Device)</h3>
 	<p>
-		When you set up your profile or scan meals and food labels, the following records are stored locally on your device:
+		When you set up your profile or scan meals and food labels, the following records remain stored locally on your device:
 	</p>
 	<ul>
 		<li>Optional name/nickname, food goals, dietary preferences, restrictions, allergies, and lifestyle notes.</li>
-		<li>Meal photos, ingredient label photos, scan verdicts, and scan history.</li>
+		<li>Raw meal photos and ingredient label photos.</li>
 	</ul>
 	<p>
-		Selected photos and relevant profile context are transmitted over an encrypted HTTPS/TLS connection only when you request an AI scan or recommendation.
+		Selected photos and relevant profile context are transmitted over an encrypted HTTPS/TLS connection only when you request an AI scan or recommendation. Raw photos are not stored in cloud storage.
 	</p>
 
-	<h3>b. Chat Messages &amp; Conversation Memory</h3>
+	<h3>b. Chat Messages, Saved Memories &amp; Scan Summaries (Cloud Storage)</h3>
 	<p>
-		When you chat with Sofra, your messages and conversation history are stored securely on your device and in our Firebase cloud backend (Cloud Firestore) so Sofra can remember context across earlier messages in the same thread. Cross-device chat access is not currently provided. All transmissions use TLS encryption, and cloud records are encrypted at rest and protected by Firebase Security Rules and Firebase App Check.
+		When you chat with Sofra or scan meals and food labels, the following records are stored securely on your device and in our Firebase cloud backend (Cloud Firestore) so Sofra can recall context across chats, scans, and Today cards:
+	</p>
+	<ul>
+		<li>Chat messages and conversation history, including compact daily search summaries and semantic search embeddings derived from your chats.</li>
+		<li>Saved companion memories (short preference, habit, or routine notes you share in chat), which you can view and delete anytime in Profile &rarr; Memory.</li>
+		<li>Structured scan summaries and verdicts (such as verdict, headline, explanation, flagged allergens, and suggested alternatives) &mdash; <strong>never raw photos</strong>.</li>
+	</ul>
+	<p>
+		Cross-device sync is not currently provided. All transmissions use TLS encryption, and cloud records are encrypted at rest and protected by Firebase Security Rules and Firebase App Check.
 	</p>
 
 	<h3>c. AI Processing (Google Gemini Paid API)</h3>
@@ -64,19 +72,21 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 
 	<h2>2. How We Use Your Information</h2>
 	<ol>
-		<li>Personalize meal guidance, daily suggestions, and ingredient or allergen scan insights.</li>
-		<li>Maintain conversation continuity within your active chat threads.</li>
+		<li>Personalize meal guidance, Today cards, ingredient/allergen scan insights, and chat replies using your profile, saved memories, and recent scan summaries.</li>
+		<li>Maintain conversation continuity and recall relevant past messages and scans in chat.</li>
 		<li>Manage daily free usage limits and verify <strong>Sofra Pro</strong> subscriptions.</li>
 		<li>Diagnose crashes, prevent automated abuse, and improve App reliability.</li>
 	</ol>
 	<p>
-		<strong>We do not sell your personal data, and we do not share your conversations, profile, or images with advertisers or data brokers.</strong>
+		<strong>We do not sell your personal data, and we do not share your conversations, saved memories, scans, profile, or images with advertisers or data brokers.</strong>
 	</p>
 
 	<h2>3. Data Retention &amp; Deletion</h2>
 	<ul>
-		<li><strong>In-App Management:</strong> You can delete individual chat conversations or scan records directly inside the App.</li>
-		<li><strong>Reset Sofra:</strong> You can perform a full data reset from Profile &amp; Settings ("Reset Sofra") to delete your cloud conversations and wipe all local profile, scan, and chat data from your device.</li>
+		<li><strong>Deleting Scans:</strong> Deleting a scan inside Scan History removes it from both your device and Sofra&rsquo;s cloud (Cloud Firestore).</li>
+		<li><strong>Managing Saved Memories:</strong> You can view and delete individual saved memories anytime under Profile &rarr; Memory.</li>
+		<li><strong>Clear Chat:</strong> Clearing your chat permanently deletes your conversation history and chat search records from both your device and Sofra&rsquo;s cloud, while keeping your profile, scan history, and saved memories intact.</li>
+		<li><strong>Reset Sofra:</strong> You can perform a full data reset from Profile &amp; Settings (&ldquo;Reset Sofra&rdquo;) to permanently delete all cloud conversations, saved memories, and scan records and wipe all local profile, photo, scan, and chat data from your device.</li>
 		<li><strong>Support Requests:</strong> If you cannot access the App, contact <a href="mailto:contact@apricuslabs.dev">contact@apricuslabs.dev</a> to discuss deletion or data-rights requests. Because Sofra does not require a named account, an email address alone may not identify an anonymous Firebase record without an app-provided identifier.</li>
 	</ul>
 
@@ -105,19 +115,19 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 	<h2>Türkçe Özet ve Gizlilik Politikası</h2>
 	<p>
 		<strong>Yürürlük Tarihi:</strong> 16 Aralık 2026<br />
-		<strong>Son Güncelleme Tarihi:</strong> 21 Aralık 2026<br />
+		<strong>Son Güncelleme Tarihi:</strong> 26 Aralık 2026<br />
 		<strong>İletişim:</strong> <a href="mailto:contact@apricuslabs.dev">contact@apricuslabs.dev</a>
 	</p>
 	<p>
 		Apricus Labs tarafından yayınlanan <strong>Sofra</strong>, yetişkinler için geliştirilmiş yapay zekâ destekli bir yemek ve mutfak arkadaşıdır. Gizliliğinize saygı duyuyor, verilerinizi yalnızca uygulamayı çalıştırmak amacıyla işliyoruz.
 	</p>
 	<ul>
-		<li><strong>Cihaz İçi Profil ve Tarama Geçmişi:</strong> Beslenme hedefleriniz, diyet tercihleriniz, alerjileriniz ve tarama geçmişiniz cihazınızda yerel olarak saklanır.</li>
-		<li><strong>Sohbet Hafızası (Firebase):</strong> Sohbet mesajlarınız, önceki konuşmaları hatırlayabilmeniz için cihazınızda ve TLS / bekleyen veri şifrelemesi ile korunan Firebase altyapımızda saklanır.</li>
-		<li><strong>Yapay Zekâ İşleme (Google Gemini Ücretli API):</strong> Yalnızca istediğiniz tarama veya sohbet yanıtı için gerekli bağlam ve görsel güvenli bulut fonksiyonlarımız üzerinden Google Gemini ücretli API katmanına iletilir; herkese açık modelleri eğitmek için kullanılmaz.</li>
+		<li><strong>Cihaz İçi Profil ve Fotoğraflar:</strong> Beslenme hedefleriniz, diyet tercihleriniz, alerjileriniz ile ham yemek ve etiket fotoğraflarınız yalnızca cihazınızda yerel olarak saklanır; ham fotoğraflar bulut depolamaya kaydedilmez.</li>
+		<li><strong>Sohbet, Hatırlananlar ve Tarama Özetleri (Firebase):</strong> Sohbet mesajlarınız, sohbetlerden oluşturulan kısa günlük özetler/arama indeksleri, kaydedilen hatırlatma notları (Hatırlananlar) ve ham fotoğraf içermeyen yapılandırılmış tarama özetleri; sohbet, tarama ve günlük kartlar arasında bağlam kurulabilmesi için cihazınızda ve TLS / bekleyen veri şifrelemesi ile korunan Firebase altyapımızda (Cloud Firestore) saklanır.</li>
+		<li><strong>Yapay Zekâ İşleme (Google Gemini Ücretli API):</strong> Yalnızca istediğiniz tarama, günlük öneri veya sohbet yanıtı için gerekli bağlam ve görsel güvenli bulut fonksiyonlarımız üzerinden Google Gemini ücretli API katmanına iletilir; herkese açık modelleri eğitmek için kullanılmaz.</li>
 		<li><strong>Abonelikler (RevenueCat):</strong> Sofra Pro abonelikleri Apple App Store veya Google Play üzerinden faturalandırılır; abonelik doğrulaması RevenueCat ile yapılır. Ödeme kartı bilgilerinize erişmeyiz.</li>
-		<li><strong>Tanılama ve Analitik (Firebase &amp; Mixpanel):</strong> Uygulama kararlılığı ve güvenliği için hassas girişler maskelenmiş anonim tanılama ve kullanım olayları toplanır. ABD sunucularındaki <strong>Mixpanel Session Replay</strong> yalnızca anonim bir cihaz kimliğine bağlı maskelenmiş arayüz etkileşim tekrarlarını kaydeder ("Sofra'yı Sıfırla" ile sıfırlanır); metin girişleri, fotoğraflarınız, sohbet mesajlarınız, profil bilgileriniz ve alerji notlarınız otomatik olarak maskelenir ve reklamverenlerle asla paylaşılmaz veya satılmaz.</li>
-		<li><strong>Veri Silme ve Haklarınız:</strong> Profil ve Ayarlar menüsündeki <strong>Sofra'yı Sıfırla</strong> seçeneğiyle tüm yerel ve bulut sohbet verilerinizi hemen silebilir veya 6698 sayılı KVKK / GDPR kapsamındaki talepleriniz için <a href="mailto:contact@apricuslabs.dev">contact@apricuslabs.dev</a> adresine yazabilirsiniz.</li>
+		<li><strong>Tanılama ve Analitik (Firebase &amp; Mixpanel):</strong> Uygulama kararlılığı ve güvenliği için hassas girişler maskelenmiş anonim tanılama ve kullanım olayları toplanır. ABD sunucularındaki <strong>Mixpanel Session Replay</strong> yalnızca anonim bir cihaz kimliğine bağlı maskelenmiş arayüz etkileşim tekrarlarını kaydeder (&ldquo;Sofra&rsquo;yı Sıfırla&rdquo; ile sıfırlanır); metin girişleri, fotoğraflarınız, sohbet mesajlarınız, profil bilgileriniz ve alerji notlarınız otomatik olarak maskelenir ve reklamverenlerle asla paylaşılmaz veya satılmaz.</li>
+		<li><strong>Veri Silme ve Haklarınız:</strong> Bir taramayı sildiğinizde hem cihazdan hem buluttan silinir; kaydedilen notları Profil &rarr; <strong>Hatırlananlar</strong> bölümünden tek tek silebilirsiniz. Sohbeti temizlemek yalnızca konuşma geçmişini siler. Profil ve Ayarlar menüsündeki <strong>Sofra&rsquo;yı Sıfırla</strong> seçeneğiyle tüm yerel verileri ve buluttaki sohbet, hatırlananlar ve tarama kayıtlarını hemen silebilir veya 6698 sayılı KVKK / GDPR kapsamındaki talepleriniz için <a href="mailto:contact@apricuslabs.dev">contact@apricuslabs.dev</a> adresine yazabilirsiniz.</li>
 		<li><strong>Tıbbi Sorumluluk Reddi:</strong> Sofra tıbbi bir cihaz değildir ve tıbbi veya klinik diyetisyenlik tavsiyesi vermez; 18 yaş ve üzeri yetişkinler içindir.</li>
 	</ul>
 </LegalLayout>
